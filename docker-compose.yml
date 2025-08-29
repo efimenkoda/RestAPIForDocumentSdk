@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  document-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: document-api
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  sql_data:
